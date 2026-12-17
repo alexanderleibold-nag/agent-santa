@@ -1,6 +1,6 @@
 # 004 — Show the ISS and alert on a close pass
 
-**Part 6 bonus · minutes 39–43 · only after tracking is accepted**
+**Part 6 optional extension · minutes 39–43 · only after tracking is accepted · alternative to the [live Santa feed](optional-live-feed.md)**
 
 ## User need
 

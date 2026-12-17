@@ -14,4 +14,5 @@ npm run dev
 ```
 
 The map uses bundled Natural Earth data from [world-atlas](https://github.com/topojson/world-atlas).
-No map key or live service is required.
+No map key or live service is required. An [optional card](tutorial/requirements/optional-live-feed.md)
+adds the public n8n Santa feed as an opt-in live mode; fixtures stay the default.
