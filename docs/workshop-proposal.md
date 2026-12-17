@@ -47,8 +47,8 @@ Apply the [play-agent loop](../tutorial/README.md#the-loop) to every card: analy
 
 ## Authoring order
 
-The slides, tutorial guide, and cards are drafted. The remaining work is to build and rehearse the workshop starter.
+The slides, tutorial guide, cards, and starter are in the repository. Rehearse the workshop before running it with participants.
 
-1. Build the [assumed starter](../tutorial/README.md#assumed-starter-to-be-built): React, TypeScript, and Vite with a bundled map, shared position contract, deterministic route and ISS fixtures, a ground-distance helper, and test tooling. Add an empty `FEATURES.md` and short repository instructions; leave the features for participants to implement.
+1. Use the [starter on `main`](../tutorial/README.md#starter-on-main): React, TypeScript, and Vite with a bundled map, shared position contract, deterministic route and ISS fixtures, a ground-distance helper, and test tooling. It leaves the features for participants to implement.
 2. Prepare the [fallback checkpoint branches](../tutorial/README.md#fallback-checkpoints) and stage the chosen customizations before the event.
 3. Rehearse from a fresh checkout with two sessions and a stopwatch. If integration exceeds the six minutes set aside in Part 6, simplify the starter or use the tracking checkpoint.

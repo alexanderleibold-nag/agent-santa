@@ -68,6 +68,15 @@ Put the selected profile, instructions, or design note on the team's shared star
 
 ## Fallback checkpoints
 
+Each team should fork or copy the repository and clone their own copy. GitHub's fork form defaults to copying only the default branch. To fetch a checkpoint without bringing solution code into your team's `main`, run this in your clone:
+
+```sh
+git fetch https://github.com/davidpichot-nag/agent-santa.git checkpoint/part-6-tracking
+git switch -c recovered-tracking FETCH_HEAD
+```
+
+Substitute the checkpoint you need. Use a separate checkout if you have unfinished local changes. `checkpoint/part-6-iss-bonus` is the full worked solution.
+
 The starter provides branches teams can switch to when they fall behind:
 
 | Branch | Contains | Use when |
@@ -80,15 +89,15 @@ The starter provides branches teams can switch to when they fall behind:
 
 Use a checkpoint in a separate checkout if needed to preserve unfinished edits. Reapply the team's role setup if it isn't on the checkpoint.
 
-## Assumed starter (to be built)
+## Starter on `main`
 
-The cards assume a React, TypeScript and Vite starter in the team's copy of this repository with:
+The React, TypeScript and Vite starter in your team's copy of this repository provides:
 
-- `npm run dev`, and `npm test` (unit and component tests); Playwright set up under `e2e/` for the QA role.
+- `npm ci`, `npm run dev`, `npm test` and `npm run build`. Before the workshop, run `npx playwright install chromium` and `npm run test:e2e`. Rehearse the separate `webapp-testing` skill and its browser tooling in the Copilot App.
 - `src/map/WorldMap.tsx`: a bundled world map, no API keys, that draws markers from a `markers` list and distinguishes marker kinds.
 - `src/data/route.ts`: `route`, an ordered list of fictional stops with names, coordinates and arrival times.
 - `src/contracts/position.ts`: `SantaPosition` (`stopId`, `name`, `lat`, `lon`, `at`).
 - `src/data/sample-position.ts`: `samplePosition`.
 - `src/data/iss.ts`: `issTrack` and `issScenarios` (`closePass` within 1,000 km of Santa's stop at that time, and `clear` farther away).
 - `src/geo/distance.ts`: `groundDistanceKm(a, b)`.
-- An empty `FEATURES.md`, short `.github/copilot-instructions.md` with the test commands, and the checkpoint branches above.
+- An empty `FEATURES.md` and short `.github/copilot-instructions.md` with the test commands. The checkpoint branches are fetched separately.

@@ -20,7 +20,7 @@ As a visitor, I want to see where Santa starts, where he ends, and every stop in
 1. A list titled **Santa's route** shows every fixture stop in travel order, with its name and arrival time.
 2. The first item is labelled **Start** and the last **End**. Stops in between are numbered 1, 2, 3, …
 3. The map shows one marker per stop. The start and end markers look different from the stops in between.
-4. Adding a stop to the fixture shows it in the list and on the map with no other code change. Undo the fixture change afterwards.
+4. A test with a different set of stops verifies that the list and markers are driven by their input, without editing the shared fixture.
 5. A test covers the list order and the Start and End labels, and `npm test` passes.
 
 ## Check
