@@ -4,7 +4,7 @@ export function App() {
   return (
     <main>
       <h1>Where's Santa?</h1>
-      <p>Workshop demo with fictional positions and an offline map.</p>
+      <p>Workshop demo with a bundled offline map.</p>
       <WorldMap markers={[]} />
     </main>
   )
