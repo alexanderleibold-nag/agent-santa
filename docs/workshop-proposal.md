@@ -50,6 +50,6 @@ Apply the [play-agent loop](../tutorial/README.md#the-loop) to every card: analy
 
 The slides, tutorial guide, cards, and starter are in the repository. Rehearse the workshop before running it with participants.
 
-1. Use the [starter on `main`](../tutorial/README.md#starter-on-main): React, TypeScript, and Vite with a bundled map, shared position contract, a tested Google route adapter with an offline fallback route, a fictional ISS demo, a ground-distance helper, and test tooling. It leaves the features for participants to implement.
+1. Use the [starter on `main`](../tutorial/README.md#starter-on-main): React, TypeScript, and Vite with a bundled map, shared position contract, a tested Google route adapter with an offline fallback route, a fictional ISS demo, a ground-distance helper, and test tooling. It leaves the features for participants to implement; the worked solution sits separately in `solution/`.
 2. Prepare the [fallback checkpoint branches](../tutorial/README.md#fallback-checkpoints) and stage the chosen customizations before the event.
 3. Rehearse from a fresh checkout with two sessions and a stopwatch. If integration exceeds the six minutes set aside in Part 6, simplify the starter or use the tracking checkpoint.

@@ -31,6 +31,34 @@ Use the play-agent loop on every card, without retry counters or trace journals:
 
 Use the starter prompt for the first stages, then invoke `/review` and request the browser check yourself. If a check is blocked, don't mark it as passed. For the parallel cards, branch commits make changes available for integration; acceptance and `FEATURES.md` updates wait for the integrated check.
 
+### Loop checklists
+
+These adapt play-agent's analyst, reviewer and UX-reviewer checklists. The agent-side rules are in [`.github/copilot-instructions.md`](../.github/copilot-instructions.md). For a small card, a quick pass is enough.
+
+**Analyse** (before coding):
+
+- [ ] Each acceptance criterion is something you can check by running the app or a test.
+- [ ] No vague wording such as "works well" or "handles errors": ask what exactly happens.
+- [ ] Example data covers the cases that matter (empty, long names, the offline route).
+- [ ] Non-functional needs are clear: speed, accessibility, no network in tests.
+- [ ] Nothing conflicts with `FEATURES.md`, or the card says what changes.
+- [ ] It is one outcome that fits the time box; otherwise split it in Plan mode.
+
+**Review** (on the diff, with `/review`):
+
+- [ ] It meets every acceptance criterion, including error and edge cases.
+- [ ] Only owned files changed, and accepted behavior is preserved.
+- [ ] No new external network calls or data sent anywhere beyond what the card asks for.
+- [ ] New logic has tests that would fail without the change; `npm test` and `npm run build` pass.
+- [ ] The code is simple to read, with no leftover debug code.
+
+**Accept** (in the browser, after `webapp-testing`):
+
+- [ ] Walk through each acceptance criterion and note PASS, FAIL or BLOCKED, with what you expected and saw.
+- [ ] Re-check every feature already in `FEATURES.md` still works. A broken accepted feature blocks acceptance.
+- [ ] Use only the local app (`127.0.0.1`), and stop servers you started.
+- [ ] Record the evidence in `FEATURES.md`, or redirect the agent with the expected and actual result.
+
 `FEATURES.md` entry format:
 
 ```markdown
@@ -83,7 +111,7 @@ git fetch https://github.com/davidpichot-nag/agent-santa.git checkpoint/part-6-t
 git switch -c recovered-tracking FETCH_HEAD
 ```
 
-Substitute the checkpoint you need. Use a separate checkout if you have unfinished local changes. `checkpoint/part-6-iss-bonus` is the full worked solution.
+Substitute the checkpoint you need. Use a separate checkout if you have unfinished local changes. `checkpoint/part-6-iss-bonus` is the full worked solution. The same solution is also in the [`solution/`](../solution/README.md) folder on `main`, which teams get with their fork and can run on its own.
 
 The starter provides branches teams can switch to when they fall behind:
 
@@ -114,6 +142,7 @@ The React, TypeScript and Vite starter in your team's copy of this repository pr
 - `src/data/iss.ts`: `issDemoFor(stops)`, a **fictional** ISS track built around the loaded route. `closePass` (second stop) is about 890 km from Santa and `clear` (third stop) is far away. It isn't a real ISS pass.
 - `src/geo/distance.ts`: `groundDistanceKm(a, b)`.
 - An empty `FEATURES.md` and short `.github/copilot-instructions.md` with the test commands. The checkpoint branches are fetched separately.
+- [`solution/`](../solution/README.md): the complete worked solution as a separate app (its own `npm ci`). The root tests, build and dev server ignore it. Agents can still read it; the repository instructions ask them not to use it unless the team asks.
 
 ## Facilitator rehearsal notes
 

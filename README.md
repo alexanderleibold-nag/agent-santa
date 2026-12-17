@@ -3,8 +3,9 @@ Team workshop for learning the GitHub Copilot app by building a Santa tracker
 
 [Tutorial guide](tutorial/README.md) · [Workshop proposal](docs/workshop-proposal.md)
 
-Fork or copy this repo for your team. `main` contains the starter; the worked
-solution lives on the [checkpoint branches](tutorial/README.md#fallback-checkpoints).
+Fork or copy this repo for your team. The root is a fresh starter: build the features
+there. The complete worked solution is in [`solution/`](solution/README.md) and runs on its own.
+The step-by-step states are on the [checkpoint branches](tutorial/README.md#fallback-checkpoints).
 
 Use Node.js 22.12+ (or a newer supported LTS release):
 

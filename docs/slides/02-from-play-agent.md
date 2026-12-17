@@ -26,6 +26,7 @@
 | Test guidance | [Playwright TypeScript instructions](https://github.com/github/awesome-copilot/blob/66ba5f9707b703ba5e699f5361e29ec86040b580/instructions/playwright-typescript.instructions.md), scoped to test files |
 | `senior-code-reviewer` | Built-in `/review`; `/security-review` for security. Published [gem-reviewer](https://github.com/github/awesome-copilot/blob/66ba5f9707b703ba5e699f5361e29ec86040b580/agents/gem-reviewer.agent.md) is review-only but works as a subagent for `gem-orchestrator` |
 | `business-ux-reviewer` | [Web app testing skill](https://github.com/github/awesome-copilot/blob/66ba5f9707b703ba5e699f5361e29ec86040b580/skills/webapp-testing/SKILL.md) for browser evidence |
+| Agents' checklists (analysis, self-check, review, acceptance) | Short repository instructions plus [tutorial loop checklists](../../tutorial/README.md#loop-checklists) |
 | Trace journal and attempt budget | Diff, checks, pull request, and human decision |
 
 - Keep the requirement template and `FEATURES.md`.
