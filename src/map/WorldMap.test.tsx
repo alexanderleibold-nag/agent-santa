@@ -1,0 +1,30 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { OFFLINE_ROUTE } from '../route/offline';
+import { WorldMap } from './WorldMap';
+
+describe('WorldMap', () => {
+  it('draws a world map', () => {
+    const { container } = render(<WorldMap />);
+    expect(screen.getByRole('group', { name: 'World map' })).toBeInTheDocument();
+    expect(container.querySelector('path.map-land')?.getAttribute('d')?.length).toBeGreaterThan(1000);
+  });
+
+  it('draws one marker per stop with distinct start and end', () => {
+    render(<WorldMap stops={OFFLINE_ROUTE} />);
+    expect(screen.getAllByTestId('marker-start')).toHaveLength(1);
+    expect(screen.getAllByTestId('marker-end')).toHaveLength(1);
+    expect(screen.getAllByTestId('marker-stop')).toHaveLength(OFFLINE_ROUTE.length - 2);
+  });
+
+  it('shows a single Santa marker with an accessible name that moves with the position', () => {
+    const { rerender } = render(<WorldMap stops={OFFLINE_ROUTE} santa={OFFLINE_ROUTE[1]} />);
+    expect(screen.getAllByRole('img', { name: /^Santa at/ })).toHaveLength(1);
+    const first = screen.getByRole('img', { name: 'Santa at Auckland' });
+    expect(first).toHaveTextContent('Auckland');
+
+    rerender(<WorldMap stops={OFFLINE_ROUTE} santa={OFFLINE_ROUTE[2]} />);
+    expect(screen.getAllByRole('img', { name: /^Santa at/ })).toHaveLength(1);
+    expect(screen.getByRole('img', { name: 'Santa at Tokyo' })).toHaveTextContent('Tokyo');
+  });
+});
