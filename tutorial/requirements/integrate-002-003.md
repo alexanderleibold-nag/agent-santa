@@ -1,6 +1,6 @@
 # Integrate and verify 002 + 003
 
-**Part 6 · minutes 33–39 · one checkout**
+**Part 6 · minutes 35–41 · one checkout**
 
 ## User need
 
@@ -16,8 +16,8 @@ As a visitor, I want Santa's marker to move along his route as the demo clock ad
 
 ## Steps
 
-1. In the team's integration checkout, merge Session A's branch, then Session B's branch. Resolve any conflicts.
-2. In `App.tsx`, replace `samplePosition` with the position from the demo clock, and show the **Next stop** control. Start playback only once `useRoute()` has loaded, so it uses the loaded stops.
+1. A team member merges Session A's branch, then Session B's branch (or their pull requests) into the integration checkout. The agent can help resolve conflicts.
+2. In `App.tsx`, replace the sample position with the position from the demo clock, and show the **Next stop** control. Start playback only once `useRoute()` has loaded, so it uses the loaded stops.
 3. Run `npm test`.
 4. Inspect the combined diff against the pre-integration base, run `/review` on the current session changes, then use `webapp-testing` to launch the app and run the browser check below.
 
@@ -31,7 +31,7 @@ As a visitor, I want Santa's marker to move along his route as the demo clock ad
 
 ## Accept
 
-Record evidence (a screenshot or notes of what you clicked and saw, plus the test result). Add `002` and `003` entries to `FEATURES.md`, then commit. If something fails, tell the agent what you did, what you expected and what you saw.
+Record evidence (a screenshot or notes of what you clicked and saw, plus the test result). Add `002` and `003` entries to `FEATURES.md`. The agent commits and may open a pull request; a team member reviews and merges it into the team's main branch. If something fails, tell the agent what you did, what you expected and what you saw.
 
 **Checkpoint:** `checkpoint/part-6-tracking`
 

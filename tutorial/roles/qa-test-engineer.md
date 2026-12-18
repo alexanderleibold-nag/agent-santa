@@ -39,7 +39,7 @@ As with any agent, the "only edit tests" rule is an instruction, not an enforced
 
 ## Prepare in Part 5, use in Part 6
 
-1. Stage the QA profile on the shared starting branch. Choose one criterion from [003](../requirements/003-santa-marker.md): the map shows one marker with an accessible name that starts with “Santa at”.
+1. In Part 5, copy the profile above to `.github/agents/qa-test-engineer.agent.md`; let the agent commit it and a team member merge it into the shared starting branch. Choose one criterion from [003](../requirements/003-santa-marker.md): the map shows one marker with an accessible name that starts with “Santa at”.
 2. In Session B's worktree, select **qa-test-engineer** and write that browser test in `e2e/santa-marker.spec.ts` before implementing. Confirm it fails because the marker is missing. Don't hard-code the sample stop in this test so it still works after integration.
 3. Switch to the default agent in Session B: "Implement `003` without changing the acceptance test." Re-run the test and check the diff. Hand off only when the tests pass.
 4. Repeat the check on the integrated tracker before accepting.

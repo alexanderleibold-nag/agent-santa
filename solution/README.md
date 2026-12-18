@@ -2,7 +2,7 @@
 
 This folder holds the complete worked solution for cards 001–004: the route overview, playback, the moving Santa marker, integration and the fictional ISS demo. It is a copy of the `checkpoint/part-6-iss-bonus` branch, without the workshop docs.
 
-Participants start from the fresh starter at the repository root. Use this folder to compare your result, or as a facilitator demo. It has its own `package.json` and runs independently.
+Participants build their own app at the repository root, which starts with docs and instructions only. Use this folder to compare your result, or as a facilitator demo. It has its own `package.json` and runs independently.
 
 ## Run it
 
@@ -23,7 +23,7 @@ npm run dev        # http://127.0.0.1:5173/ (Vite picks the next free port if it
 npx playwright install chromium   # once per machine
 npm test
 npm run build
-npm run test:e2e                  # serves on port 4174, so it doesn't clash with the starter's 4173
+npm run test:e2e                  # serves on port 4174, so it doesn't clash with a team app on 4173
 ```
 
 The tests never use the network. Browser tests serve a synthetic Google-shaped response from `e2e/google-route.ts`.

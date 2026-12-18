@@ -1,6 +1,6 @@
 # 002 — Play back Santa's route with a demo clock
 
-**Part 6 · Session A · separate worktree · minutes 24–33**
+**Part 6 · Session A · separate worktree · minutes 28–35**
 
 ## User need
 
@@ -26,7 +26,7 @@ As a visitor, I want to step through Christmas Eve and see where Santa is at eac
 
 ## Check
 
-Run `npm test` and `/review`. Check that tests predict the right stops at fixture times, then commit for integration. The control isn't mounted yet: defer the `webapp-testing` launch and browser check, human acceptance, and `FEATURES.md` entry to [integration](integrate-002-003.md).
+Run `npm test` and `/review`. Check that tests predict the right stops at fixture times, then let the agent commit on the session branch (it may open a pull request). A team member merges at integration. The control isn't mounted yet: defer the `webapp-testing` launch and browser check, human acceptance, and `FEATURES.md` entry to [integration](integrate-002-003.md).
 
 **Checkpoint:** `checkpoint/part-6-playback`
 

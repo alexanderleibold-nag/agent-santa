@@ -1,6 +1,6 @@
 # Optional — Live Santa feed
 
-**Part 6 optional extension · minutes 39–43, instead of the ISS card · only after tracking is accepted**
+**Optional extension · after the workshop or in a longer session, instead of the ISS card · only after tracking is accepted**
 
 The Google 2019 route (or its offline fallback) and the demo clock stay the default. This card adds a live mode you can switch on. The workshop, tests and checkpoints never depend on it.
 
@@ -32,7 +32,7 @@ Use only these fields, as observed on 2026-12-17 before the journey started:
 
 - `001`–`003` are accepted and integrated (or start from `checkpoint/part-6-tracking`).
 - Shared contract: `SantaPosition` in `src/contracts/position.ts`. Map the live `current` stop to it: `routeIndex` → `stopId`, `city` → `name`, `location.lat`/`lng` → `lat`/`lon`, `arrival` → `at`.
-- The default mode is the 001 route. The starter's e2e test fails on any request that isn't to `127.0.0.1` except the mocked Google route.
+- The default mode is the 001 route. Browser tests must not reach n8n; serve a recorded response instead, as `e2e/google-route.ts` does for Google.
 
 **You may change:** `src/features/live-feed/**` (new), `src/App.tsx` (to add the mode switch and status), tests, and any files your role card adds.
 **Don't change:** `src/data/**`, `src/contracts/**`, `src/map/**`, and accepted behavior.

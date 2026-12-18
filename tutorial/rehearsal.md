@@ -4,6 +4,8 @@ This dry run took one team through every card using the [loop](README.md#the-loo
 
 > **Update, 2026-12-17:** the route now comes from Google's 2019 route file, with the fictional route as the offline fallback, and the ISS track is a fictional demo generated around the loaded stops. Results below were recorded on the fictional route (Rovaniemi to Cape Town). The ISS alert now reads 890 km, not 993 km. See [Data sources checked](#data-sources-checked).
 
+> **Update, 2026-12-17 (later):** the repository now starts with docs and instructions only, and Part 4 builds the app from scratch in 13 minutes (Part 5 is 2 minutes, Part 6 runs 28–41, extensions moved after the workshop). This rehearsal used the earlier ready-made starter, so the from-scratch Part 4 and the shorter Parts 5–6 are **not rehearsed**.
+
 ## How each stage was run
 
 | Stage | In this rehearsal |
@@ -58,7 +60,7 @@ Checked on 2026-12-17. None of these is a documented, supported contract except 
 
 | Source | What it returned | How the workshop uses it |
 |---|---|---|
-| [Google route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b) | `{ destinations: [...] }`, 420 items with `id`, `city`, `region`, `arrival`/`departure` (epoch ms, December 2019), `location.lat`/`lng`, and unused fields such as `population`, `presentsDelivered` and `details`. The first and last items are both Santa's Village. CORS `*`. Usage terms not published. | 001 core route via the starter adapter: 12-stop sample of 419 stops, fetched at runtime, offline fallback. |
+| [Google route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b) | `{ destinations: [...] }`, 420 items with `id`, `city`, `region`, `arrival`/`departure` (epoch ms, December 2019), `location.lat`/`lng`, and unused fields such as `population`, `presentsDelivered` and `details`. The first and last items are both Santa's Village. CORS `*`. Usage terms not published. | 001 core route via the adapter the team builds: 12-stop sample of 419 stops, fetched at runtime, offline fallback. |
 | [Google `santa-api` info](https://santa-api.appspot.com/info?client=web&language=en&fingerprint=&routeOffset=0&streamOffset=0) | `status: OK`, `now`, `takeoff` (2026-12-24 10:00 UTC), `duration`, `location` (matched our network location, not Santa's) and a `route` URL whose file had the same 420 destinations. CORS `*`. Undocumented. | Mentioned in 001 as the discovery step; not used by the app. |
 | [n8n Santa Tracker](https://santa-tracker.n8n.io/) `/api/info` | Documented public endpoint: status, journey, current/next stop, progress; no full route. `scheduled` before 24 December. | Optional live-feed card. |
 | [Where the ISS at?](https://wheretheiss.at/w/developer) | Documented, no key, about 1 request/s, up to 10 timestamps per positions request. A sweep of all 420 arrivals (42 requests) found the nearest approach at Hobart: 1,101.6 km ground, 437.6 km altitude, about 1,219 km straight-line. Hobart was spot-checked again here with one request. | 004 real-data check only. The 004 alert uses a fictional track. |

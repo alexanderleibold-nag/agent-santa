@@ -15,7 +15,7 @@ play-agent tracked progress in trace journals. Here the history lives in Git. A 
 
 - Use gitmoji: start each commit message with one emoji for its intent, then a short imperative summary.
   Examples: `✨ show ISS marker`, `🐛 clear close-pass alert after the pass`, `✅ add close-pass acceptance test`.
-- One intent per commit. Suggest a message; only commit when asked.
+- One intent per commit. Use the convention for every commit and pull request title.
 ```
 
 **2. Optional skill (procedure on request).** Copy the published [gitmoji skill](https://github.com/github/awesome-copilot/blob/66ba5f9707b703ba5e699f5361e29ec86040b580/skills/gitmoji/SKILL.md) (awesome-copilot, pinned, MIT licence) and its `references/` folder to `.github/skills/gitmoji/`. It picks an emoji for a diff and writes the message, but never runs `git`. Keep the attribution.
@@ -25,8 +25,8 @@ Out of scope: the published [Gitmoji Setup agent](https://github.com/github/awes
 ## Prepare in Part 5, use in Part 6
 
 1. Add the instruction to the shared starting branch so both worktrees pick it up. Commit message example: `🔧 add gitmoji commit convention`.
-2. When each tracking branch is ready for integration, ask: "Suggest a commit message for these changes." Use the convention again for the integration commit.
-3. Review the proposed message before committing; the convention doesn't change the acceptance criteria.
+2. Let the agents commit on their tracking branches with the convention, and use it again for the integration commit.
+3. The team member who reviews and merges checks the messages; the convention doesn't change the acceptance criteria.
 4. Run `git log --oneline`.
 
 ## What to observe

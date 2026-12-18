@@ -33,13 +33,13 @@ You are a UX/UI designer working before implementation.
 
 The "only edit `docs/design/`" rule is an instruction, not an enforced restriction, because the agent has the `edit` tool. Check its diff.
 
-**Published alternative:** [SE: UX Designer](https://github.com/github/awesome-copilot/blob/66ba5f9707b703ba5e699f5361e29ec86040b580/agents/se-ux-ui-designer.agent.md) (awesome-copilot, pinned). It produces user research, such as jobs-to-be-done and journey maps for design tools like Figma, and starts by asking about users. That's useful for discovery but too slow for an 8-minute lab, and its tool names come from VS Code. Use it for comparison, not for the lab.
+**Published alternative:** [SE: UX Designer](https://github.com/github/awesome-copilot/blob/66ba5f9707b703ba5e699f5361e29ec86040b580/agents/se-ux-ui-designer.agent.md) (awesome-copilot, pinned). It produces user research, such as jobs-to-be-done and journey maps for design tools like Figma, and starts by asking about users. That's useful for discovery but too slow for a short lab, and its tool names come from VS Code. Use it for comparison, not for the lab.
 
 ## Prepare in Part 5, use in Part 6
 
-1. Select **ux-ui-designer** in the agent picker (or `/agent`). Ask for a short design note for [003](../requirements/003-santa-marker.md): marker, label, and how to distinguish Santa from the route stops.
-2. Approve the note and include it on the shared starting branch.
-3. Give the note to Session B before it implements `003`. Check the design again after integration.
+1. In Part 5, copy the profile above to `.github/agents/ux-ui-designer.agent.md`, let the agent commit it, and have a team member merge it into the shared starting branch.
+2. At the start of Session B, select **ux-ui-designer** in the agent picker (or `/agent`). Ask for a short design note for [003](../requirements/003-santa-marker.md): marker, label, how to distinguish Santa from the route stops, and how Santa avoids covering the stop he's at. Approve it in a minute or two.
+3. Switch to the default agent and implement `003` from the note. Check the design again after integration.
 
 ## What to observe
 

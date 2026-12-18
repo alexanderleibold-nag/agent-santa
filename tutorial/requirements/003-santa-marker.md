@@ -1,6 +1,6 @@
 # 003 — Show Santa on the map
 
-**Part 6 · Session B · separate worktree · minutes 24–33**
+**Part 6 · Session B · separate worktree · minutes 28–35**
 
 ## User need
 
@@ -10,22 +10,22 @@ As a visitor, I want to see Santa on the map with the name of his current stop, 
 
 - `001` is accepted and committed (or start from `checkpoint/after-part-4`).
 - Shared contract: `src/contracts/position.ts` defines `SantaPosition`. Session A produces it; you consume it. **Don't change it.**
-- Sample input: `src/data/sample-position.ts` exports `samplePosition`. Use it until integration.
+- Sample input: until integration, use Oslo, `route[1]` from the offline route in `src/data/route.ts`, as Santa's position.
 
-**You may change:** `src/features/santa-marker/**` (new), `src/App.tsx` (to mount the marker with `samplePosition`), and `e2e/santa-marker.spec.ts` if using the QA role.
-**Don't change:** `src/features/playback/**`, `src/data/**`, `src/contracts/**`, `src/map/**`.
+**You may change:** `src/features/santa-marker/**` (new), `src/map/**` (to add a Santa marker style), `src/App.tsx` (to mount the marker with the sample position), and `e2e/santa-marker.spec.ts` if using the QA role.
+**Don't change:** `src/features/playback/**`, `src/data/**`, `src/contracts/**`.
 
 ## Acceptance criteria
 
-1. With `samplePosition`, the map shows one Santa marker at that position and a label with the stop name.
+1. With the sample position, the map shows one Santa marker at that position and a label with the stop name.
 2. When the component gets a different position, the same marker moves and the label changes. There is never more than one Santa marker.
 3. The marker has an accessible name: **Santa at <stop name>**.
-4. The route list and markers from `001` still work as described in `FEATURES.md`. If Santa is on a route stop, that stop's marker stays visible. `samplePosition` is a stop on the offline route, which the browser tests serve as their synthetic Google response.
+4. The route list and markers from `001` still work as described in `FEATURES.md`. If Santa is on a route stop, that stop's marker stays visible: draw Santa so he doesn't cover it, for example as a ring. Visibility alone doesn't prove this; check that the stop isn't covered (look at a screenshot, or use a trial click in a browser test).
 5. A component test covers criteria 1–3, and `npm test` passes.
 
 ## Check
 
-Run `npm test` and `/review`, then use `webapp-testing` to launch the app. Check the sample marker, its label and the existing route. Commit for integration if the checks pass; record acceptance only after the [integrated check](integrate-002-003.md).
+Run `npm test` and `/review`, then use `webapp-testing` to launch the app. Check the sample marker, its label and the existing route. If the checks pass, let the agent commit on the session branch (it may open a pull request); record acceptance only after the [integrated check](integrate-002-003.md).
 
 **Checkpoint:** `checkpoint/part-6-marker`
 

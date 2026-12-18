@@ -2,6 +2,16 @@
 
 These rules apply to every session. They adapt the play-agent checklists; the [tutorial loop checklists](../tutorial/README.md#loop-checklists) cover the human side.
 
+## Target app
+
+The repository starts with docs only. Card 001 creates the app; later cards extend it. Keep this shape so parallel worktrees and the checkpoint branches line up:
+
+- Node.js 22.12+, React, TypeScript and Vite at the repository root. Scripts: `dev` (`vite --host 127.0.0.1`), `test` (`vitest run`, jsdom and Testing Library), `build` (`tsc --noEmit && vite build`), `test:e2e` (Playwright, specs in `e2e/`).
+- Offline world map: bundled `world-atlas` land data drawn with `d3-geo` and `topojson-client` in `src/map/WorldMap.tsx`, from a list of markers. No map keys, tiles or map services.
+- Shared position contract in `src/contracts/position.ts`: `SantaPosition` with `stopId`, `name`, `lat`, `lon` and `at` (UTC milliseconds).
+- Route data in `src/data/`: a small fictional offline route (`route.ts`, the fallback and test fixture), the Google route adapter and a `useRoute()` hook. Browser tests serve or block the Google file with a helper in `e2e/google-route.ts`.
+- Features live in `src/features/<feature>/`, each with its tests.
+
 ## Analyse before editing
 
 - Read the assigned requirement card and `FEATURES.md` first. Stay within the card's owned files.
@@ -11,9 +21,9 @@ These rules apply to every session. They adapt the play-agent checklists; the [t
 ## Develop
 
 - Keep changes small, typed and local. Follow existing patterns; no new dependencies unless the card asks for them.
-- Use the demo clock, never the system clock. Get route data only via `useRoute()`.
-- Add or update tests for the behavior you changed. Tests never use the network: use `src/data/route.ts` in unit tests and `e2e/google-route.ts` in browser tests.
-- `solution/` is the facilitator's worked solution. Don't read or copy from it unless the team explicitly asks.
+- Use the demo clock, never the system clock. Once card 001 exists, get route data only via `useRoute()`.
+- Add or update tests for the behavior you changed. Tests never use the network: use the offline route in unit tests and serve or block the Google file in browser tests.
+- `solution/` is the facilitator's worked solution. Don't read, copy or run it unless the team explicitly asks; build the app at the repository root.
 
 ## Self-check before handing over
 
@@ -37,4 +47,5 @@ Report findings with what you expected and what you found. Reviewers don't fix t
 ## Team decisions
 
 - Only the team accepts or redirects. Don't mark a card accepted or edit `FEATURES.md` without evidence and the team's go-ahead.
-- Don't commit, push or open a pull request unless the team asks.
+- You may commit checked work on the session's branch and open a pull request for it. Describe what changed and the checks you ran.
+- Never merge into the team's main branch, approve your own pull request or force-push. A team member does the final review and merge.
