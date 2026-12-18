@@ -17,15 +17,39 @@ function Tracker({ stops }: { stops: Stop[] }) {
 
   return (
     <>
-      <PlaybackControls stops={stops} time={time} onTimeChange={setClock} />
+      <div className="toolbar">
+        <PlaybackControls stops={stops} time={time} onTimeChange={setClock} />
+      </div>
       {pass.isClose && (
         <p role="alert" className="alert">
           Close pass (fictional ISS demo): ISS is {Math.round(pass.distance)} km from Santa
         </p>
       )}
-      <WorldMap stops={stops} santa={santa} iss={{ lat: iss.lat, lng: iss.lng, label: ISS_LABEL }} />
-      <RouteList stops={stops} />
+      <div className="map-card">
+        <WorldMap
+          stops={stops}
+          santa={santa}
+          iss={{ lat: iss.lat, lng: iss.lng, label: ISS_LABEL }}
+          issPath={track.filter((p) => p.time <= time)}
+        />
+        <Legend />
+      </div>
+      <div className="route-card">
+        <RouteList stops={stops} />
+      </div>
     </>
+  );
+}
+
+function Legend() {
+  return (
+    <div className="legend" aria-hidden="true">
+      <span><i className="l-start" /> Start</span>
+      <span><i className="l-stop" /> Stop</span>
+      <span><i className="l-end" /> End</span>
+      <span><i className="l-santa" /> Santa's sled</span>
+      <span><i className="l-iss" /> ISS (fictional) and its orbit</span>
+    </div>
   );
 }
 

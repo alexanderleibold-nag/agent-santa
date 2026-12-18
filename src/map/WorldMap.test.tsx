@@ -27,4 +27,24 @@ describe('WorldMap', () => {
     expect(screen.getAllByRole('img', { name: /^Santa at/ })).toHaveLength(1);
     expect(screen.getByRole('img', { name: 'Santa at Tokyo' })).toHaveTextContent('Tokyo');
   });
+
+  it('connects the stops Santa has reached, three copies per segment for the date line', () => {
+    const { container, rerender } = render(<WorldMap stops={OFFLINE_ROUTE} santa={OFFLINE_ROUTE[0]} />);
+    const segments = () => container.querySelectorAll('[data-testid="trail-segment"]');
+    expect(segments()).toHaveLength(0);
+
+    rerender(<WorldMap stops={OFFLINE_ROUTE} santa={OFFLINE_ROUTE[2]} />);
+    expect(segments()).toHaveLength(2 * 3);
+  });
+
+  it('draws the ISS orbit in its own layer', () => {
+    const path = [
+      { lat: -68, lng: -154 },
+      { lat: 27, lng: -5 },
+      { lat: -35, lng: -40 },
+    ];
+    const { container } = render(<WorldMap stops={OFFLINE_ROUTE} issPath={path} />);
+    expect(container.querySelectorAll('[data-testid="orbit-segment"]')).toHaveLength(2 * 3);
+    expect(container.querySelectorAll('[data-testid="trail-segment"]')).toHaveLength(0);
+  });
 });

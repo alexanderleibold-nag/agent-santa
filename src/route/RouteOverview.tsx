@@ -19,10 +19,10 @@ export function stopLabel(i: number, count: number): string {
 }
 
 export function RouteSource({ route }: { route: RouteState }) {
-  if (route.status === 'loading') return <p role="status">Loading Santa's route…</p>;
+  if (route.status === 'loading') return <p role="status" className="source">Loading Santa's route…</p>;
   if (route.source === 'google') {
     return (
-      <p>
+      <p className="source">
         Route:{' '}
         <a href={GOOGLE_ROUTE_URL} target="_blank" rel="noreferrer">
           Google Santa Tracker
@@ -31,7 +31,7 @@ export function RouteSource({ route }: { route: RouteState }) {
       </p>
     );
   }
-  return <p>Route: offline demo fixture (Google route unavailable).</p>;
+  return <p className="source">Route: offline demo fixture (Google route unavailable).</p>;
 }
 
 export function RouteList({ stops }: { stops: Stop[] }) {
