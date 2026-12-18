@@ -27,4 +27,13 @@ describe('WorldMap', () => {
     expect(screen.getAllByRole('img', { name: /^Santa at/ })).toHaveLength(1);
     expect(screen.getByRole('img', { name: 'Santa at Tokyo' })).toHaveTextContent('Tokyo');
   });
+
+  it('connects the stops Santa has reached, three copies per segment for the date line', () => {
+    const { container, rerender } = render(<WorldMap stops={OFFLINE_ROUTE} santa={OFFLINE_ROUTE[0]} />);
+    const segments = () => container.querySelectorAll('[data-testid="trail-segment"]');
+    expect(segments()).toHaveLength(0);
+
+    rerender(<WorldMap stops={OFFLINE_ROUTE} santa={OFFLINE_ROUTE[2]} />);
+    expect(segments()).toHaveLength(2 * 3);
+  });
 });

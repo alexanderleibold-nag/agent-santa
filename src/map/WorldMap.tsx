@@ -71,6 +71,15 @@ export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
   const last = stops.length - 1;
   const santaPoint = santa && project(santa);
   const issPoint = iss && project(iss);
+  const reached = santa ? stops.filter((s) => s.arrival <= santa.arrival) : [];
+  const trail = reached.slice(1).map((s, i) => {
+    const a = project(reached[i]);
+    const b = project(s);
+    // take the short way round the date line
+    if (b.x - a.x > 180) b.x -= 360;
+    else if (b.x - a.x < -180) b.x += 360;
+    return { a, b };
+  });
   return (
     <svg
       className="world-map"
@@ -81,6 +90,20 @@ export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
     >
       <rect className="map-ocean" width="360" height="180" />
       <path className="map-land" d={LAND_PATH} />
+      {trail.map((seg, i) => (
+        <g key={`trail-${i}`} className="trail">
+          {[-360, 0, 360].map((o) => (
+            <line
+              key={o}
+              x1={seg.a.x + o}
+              y1={seg.a.y}
+              x2={seg.b.x + o}
+              y2={seg.b.y}
+              data-testid="trail-segment"
+            />
+          ))}
+        </g>
+      ))}
       {stops.map((stop, i) => {
         const { x, y } = project(stop);
         const kind = i === 0 ? 'start' : i === last ? 'end' : 'stop';
@@ -99,7 +122,12 @@ export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
       })}
       {issPoint && iss && (
         <g role="img" aria-label={iss.label} className="marker-iss">
-          <rect x={issPoint.x - 2} y={issPoint.y - 2} width="4" height="4" />
+          <g transform={`translate(${issPoint.x} ${issPoint.y}) rotate(-35)`}>
+            <rect className="iss-panel" x="-5.2" y="-1.1" width="3.6" height="2.2" />
+            <rect className="iss-panel" x="1.6" y="-1.1" width="3.6" height="2.2" />
+            <line x1="-1.6" y1="0" x2="1.6" y2="0" />
+            <rect className="iss-body" x="-1.6" y="-1.4" width="3.2" height="2.8" rx="0.6" />
+          </g>
         </g>
       )}
       {santaPoint && santa && (

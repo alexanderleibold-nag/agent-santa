@@ -188,14 +188,30 @@ button:disabled {
   }
 }
 
-.marker-iss rect {
-  fill: var(--violet);
+.trail line {
+  stroke: var(--gold);
+  stroke-width: 0.7;
+  stroke-dasharray: 2 1.4;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.marker-iss {
+  filter: drop-shadow(0 0 2px var(--violet));
+}
+.marker-iss .iss-panel {
+  fill: #6aa8ff;
+  stroke: #fff;
+  stroke-width: 0.3;
+}
+.marker-iss .iss-body {
+  fill: #e6e6f0;
+  stroke: var(--violet);
+  stroke-width: 0.5;
+}
+.marker-iss line {
   stroke: #fff;
   stroke-width: 0.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(45deg);
-  filter: drop-shadow(0 0 2px var(--violet));
 }
 
 .legend {
@@ -234,7 +250,6 @@ button:disabled {
 .legend .l-iss {
   background: var(--violet);
   border-radius: 2px;
-  transform: rotate(45deg) scale(0.85);
 }
 
 .route-card {
