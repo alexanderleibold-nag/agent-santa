@@ -104,6 +104,7 @@ export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
       )}
       {santaPoint && santa && (
         <g role="img" aria-label={`Santa at ${santa.name}`} className="marker-santa">
+          <circle className="pulse" cx={santaPoint.x} cy={santaPoint.y} r="4.2" />
           <circle cx={santaPoint.x} cy={santaPoint.y} r="4.2" />
           <text
             x={santaPoint.x}
