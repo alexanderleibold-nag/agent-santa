@@ -11,13 +11,13 @@ As a visitor, I want Santa's marker to move along his route as the demo clock ad
 - Session A's branch has `002` (playback). Session B's branch has `003` (marker). Both are committed.
 - Worktrees keep their edits separate. Nothing is combined until you do it.
 
-**You may change:** `src/App.tsx` (connect the two), conflict resolution only, `FEATURES.md`.
+**You may change:** the page that connects the two, conflict resolution only, `FEATURES.md`.
 **Don't change:** behavior already accepted in `FEATURES.md`.
 
 ## Steps
 
 1. A team member merges Session A's branch, then Session B's branch (or their pull requests) into the integration checkout. The agent can help resolve conflicts.
-2. In `App.tsx`, replace the sample position with the position from the demo clock, and show the **Next stop** control. Start playback only once `useRoute()` has loaded, so it uses the loaded stops.
+2. On the page, replace the sample position with the position from the demo clock, and show the **Next stop** control. Start playback only once the route has loaded, so it uses the loaded stops.
 3. Run `npm test`.
 4. Inspect the combined diff against the pre-integration base, run `/review` on the current session changes, then use `webapp-testing` to launch the app and run the browser check below.
 

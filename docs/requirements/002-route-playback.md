@@ -9,15 +9,15 @@ As a visitor, I want to step through Christmas Eve and see where Santa is at eac
 ## Starting state
 
 - `001` is accepted and committed (or start from `checkpoint/after-part-4`).
-- Shared contract: `src/contracts/position.ts` defines `SantaPosition` (`stopId`, `name`, `lat`, `lon`, `at`). Session B uses the same type. **Don't change it.**
-- Playback works on whatever stops it's given. At integration they come from `useRoute()`: the Google 2019 sample or the offline route. In tests, use `route` from `src/data/route.ts` or your own stops.
+- Shared decisions: `FEATURES.md` records how the team represents Santa's position. Session B uses the same representation. **Don't change it.**
+- Playback works on whatever stops it's given. At integration they come from the route loaded in `001`: the Google 2019 sample or the offline route. In tests, use the offline route or your own stops.
 
-**You may change:** `src/features/playback/**` (new), including tests.
-**Don't change:** `src/App.tsx`, `src/features/santa-marker/**`, `src/data/**`, `src/contracts/**`, `src/map/**`. Session B owns `App.tsx`; integration connects both.
+**You may change:** new files for playback and their tests.
+**Don't change:** the page layout, the map, the route loading or the shared position representation. Session B owns the page; integration connects both. Agree the split with Session B before you start, so you don't edit the same files.
 
 ## Acceptance criteria
 
-1. Given a demo time equal to a stop's arrival time, playback returns that stop as a `SantaPosition`.
+1. Given a demo time equal to a stop's arrival time, playback returns that stop in the shared position representation.
 2. Between two arrivals, it returns the most recent stop reached. No interpolation between stops.
 3. Before the first arrival, it returns the start; after the last, it returns the end.
 4. Time always comes from the demo clock, never the computer's clock. Tests pass on any date.

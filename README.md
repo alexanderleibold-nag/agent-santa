@@ -1,18 +1,24 @@
-# agent-santa
-Team workshop for learning the GitHub Copilot app by building a Santa tracker
+# Where's Santa?
 
-[Tutorial guide](tutorial/README.md) · [Workshop proposal](docs/workshop-proposal.md) · [Slides](docs/slides/)
+A team workshop for learning the GitHub Copilot app. Your team builds a small web app that shows where Santa is on his Christmas route, with Node.js, React and Vite. Agents write the code; your team steers them and decides what is accepted.
 
-Fork or copy this repo for your team. It contains docs and instructions only: your agents build
-the app at the repository root, starting with [card 001](tutorial/requirements/001-santa-route.md),
-following [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Agents may commit and
-open pull requests; a team member does the final review and merge.
+## Start here
 
-- The complete worked app is in [`solution/`](solution/README.md) and runs on its own (`cd solution && npm ci && npm run dev`).
-- Step-by-step states are on the [checkpoint branches](tutorial/README.md#fallback-checkpoints), for teams that fall behind.
+1. Fork or copy this repository for your team and open it in the Copilot App. You need Node.js 22.12+ and Git.
+2. Read [`.github/copilot-instructions.md`](.github/copilot-instructions.md): the purpose and the rules every agent session follows.
+3. Read [how we work on a card](requirements/README.md): the loop, checklists and rules.
+4. Start with the sample card [000](requirements/000-where-is-santa.md). It creates the app with the **Where's Santa?** title and is the template for every other card. The presenter hands out the next cards.
+5. Record accepted features and shared decisions in [`FEATURES.md`](FEATURES.md).
 
-The app draws an offline world map from bundled [world-atlas](https://github.com/topojson/world-atlas) data; no map key is
-required. Santa's route is loaded at runtime from
-[Google Santa Tracker's 2019 route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b)
-(a static snapshot, not live; usage terms unpublished, so it isn't stored here), with a built-in offline route as fallback.
-Optional extensions for after the workshop: a [live Santa feed](tutorial/requirements/optional-live-feed.md) and a staged [ISS close pass](tutorial/requirements/004-iss-close-pass.md).
+Agents may commit and open pull requests; a team member does the final review and merge.
+
+## What's here
+
+| Folder | For | Contents |
+|---|---|---|
+| [`requirements/`](requirements/README.md) | Teams | The loop, sample card 000 and the cards you are given |
+| [`roles/`](roles/) | Teams | Prepared roles to add in Part 5: [UX/UI designer](roles/ux-ui-designer.md), [gitmoji commits](roles/gitmoji-commits.md), [QA/test engineer](roles/qa-test-engineer.md) |
+| [`docs/`](docs/README.md) | Presenter | Guide, slides, requirement cards and workshop proposal |
+| [`solution/`](solution/README.md) | Presenter | The worked app; it runs on its own. Don't use it during the workshop. |
+
+Santa's route comes from [Google Santa Tracker's 2019 route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b), a static snapshot rather than live data, with an offline fallback. Its usage terms aren't published, so it is never stored here.

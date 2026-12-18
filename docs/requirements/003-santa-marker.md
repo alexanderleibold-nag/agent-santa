@@ -9,11 +9,11 @@ As a visitor, I want to see Santa on the map with the name of his current stop, 
 ## Starting state
 
 - `001` is accepted and committed (or start from `checkpoint/after-part-4`).
-- Shared contract: `src/contracts/position.ts` defines `SantaPosition`. Session A produces it; you consume it. **Don't change it.**
-- Sample input: until integration, use Oslo, `route[1]` from the offline route in `src/data/route.ts`, as Santa's position.
+- Shared decisions: `FEATURES.md` records how the team represents Santa's position. Session A produces it; you consume it. **Don't change it.**
+- Sample input: until integration, place Santa at one stop of the offline route.
 
-**You may change:** `src/features/santa-marker/**` (new), `src/map/**` (to add a Santa marker style), `src/App.tsx` (to mount the marker with the sample position), and `e2e/santa-marker.spec.ts` if using the QA role.
-**Don't change:** `src/features/playback/**`, `src/data/**`, `src/contracts/**`.
+**You may change:** new files for the marker, the map (to add a Santa marker style), the page (to show the marker at the sample position), and the QA role's browser test if you use it.
+**Don't change:** playback, the route loading or the shared position representation. Agree the split with Session A before you start.
 
 ## Acceptance criteria
 

@@ -1,3 +1,3 @@
 # Accepted features
 
-No tutorial requirements accepted yet. Record evidence here after human review.
+No cards accepted yet. Record evidence here after human review.

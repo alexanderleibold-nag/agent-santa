@@ -1,6 +1,6 @@
 # Rehearsal log
 
-This dry run took one team through every card using the [loop](README.md#the-loop). The results are on the [checkpoint branches](README.md#fallback-checkpoints). It ran outside the Copilot App, so the [last section](#still-to-rehearse-in-the-copilot-app) lists what still needs a live run.
+This dry run took one team through every card using the [loop](../requirements/README.md#the-loop). The results are on the [checkpoint branches](README.md#fallback-checkpoints). It ran outside the Copilot App, so the [last section](#still-to-rehearse-in-the-copilot-app) lists what still needs a live run.
 
 > **Update, 2026-12-17:** the route now comes from Google's 2019 route file, with the fictional route as the offline fallback, and the ISS track is a fictional demo generated around the loaded stops. Results below were recorded on the fictional route (Rovaniemi to Cape Town). The ISS alert now reads 890 km, not 993 km. See [Data sources checked](#data-sources-checked).
 

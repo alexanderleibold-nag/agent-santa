@@ -2,7 +2,7 @@
 
 This folder holds the complete worked solution for cards 001–004: the route overview, playback, the moving Santa marker, integration and the fictional ISS demo. It is a copy of the `checkpoint/part-6-iss-bonus` branch, without the workshop docs.
 
-Participants build their own app at the repository root, which starts with docs and instructions only. Use this folder to compare your result, or as a facilitator demo. It has its own `package.json` and runs independently.
+Participants build their own app at the repository root, starting with sample card 000. Use this folder as a presenter demo or to compare results after the workshop. It has its own `package.json` and runs independently.
 
 ## Run it
 
@@ -32,4 +32,4 @@ The tests never use the network. Browser tests serve a synthetic Google-shaped r
 
 - `FEATURES.md` records the accepted features and the rehearsal evidence.
 - `.github/` shows the role setup used in the rehearsal: the QA agent and the gitmoji rule. Copilot reads customizations from the repository root, not from this folder, so it has no effect here. Copy it to the root to use it.
-- The step-by-step states are on the [checkpoint branches](../tutorial/README.md#fallback-checkpoints).
+- The step-by-step states are on the [checkpoint branches](../docs/README.md#fallback-checkpoints).

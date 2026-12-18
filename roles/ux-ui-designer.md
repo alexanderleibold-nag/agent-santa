@@ -38,7 +38,7 @@ The "only edit `docs/design/`" rule is an instruction, not an enforced restricti
 ## Prepare in Part 5, use in Part 6
 
 1. In Part 5, copy the profile above to `.github/agents/ux-ui-designer.agent.md`, let the agent commit it, and have a team member merge it into the shared starting branch.
-2. At the start of Session B, select **ux-ui-designer** in the agent picker (or `/agent`). Ask for a short design note for [003](../requirements/003-santa-marker.md): marker, label, how to distinguish Santa from the route stops, and how Santa avoids covering the stop he's at. Approve it in a minute or two.
+2. At the start of Session B, select **ux-ui-designer** in the agent picker (or `/agent`). Ask for a short design note for [003](../docs/requirements/003-santa-marker.md): marker, label, how to distinguish Santa from the route stops, and how Santa avoids covering the stop he's at. Approve it in a minute or two.
 3. Switch to the default agent and implement `003` from the note. Check the design again after integration.
 
 ## What to observe

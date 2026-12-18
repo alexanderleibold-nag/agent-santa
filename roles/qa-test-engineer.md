@@ -23,9 +23,9 @@ You are a QA/test engineer. Work from the requirement card, not from an implemen
    you will check it: a unit/component test or a Playwright test. Flag any criterion that
    can't be tested as written.
 2. Write the tests before the feature exists. Name each test after its criterion.
-   Use the offline route and demo clock; never the computer's clock or the network (serve the sample route with `e2e/google-route.ts`).
+   Use the offline route and demo clock; never the computer's clock or the network (serve a recorded route response).
 3. Run the tests. Confirm they fail because the feature is missing, not because the test is broken.
-4. Only edit test files (`*.test.ts`, `*.test.tsx`, `e2e/`). Don't write application code.
+4. Only edit test files, following the team's test setup. Don't write application code.
 5. Report a table: criterion → test → result.
 ```
 
@@ -39,8 +39,8 @@ As with any agent, the "only edit tests" rule is an instruction, not an enforced
 
 ## Prepare in Part 5, use in Part 6
 
-1. In Part 5, copy the profile above to `.github/agents/qa-test-engineer.agent.md`; let the agent commit it and a team member merge it into the shared starting branch. Choose one criterion from [003](../requirements/003-santa-marker.md): the map shows one marker with an accessible name that starts with “Santa at”.
-2. In Session B's worktree, select **qa-test-engineer** and write that browser test in `e2e/santa-marker.spec.ts` before implementing. Confirm it fails because the marker is missing. Don't hard-code the sample stop in this test so it still works after integration.
+1. In Part 5, copy the profile above to `.github/agents/qa-test-engineer.agent.md`; let the agent commit it and a team member merge it into the shared starting branch. Choose one criterion from [003](../docs/requirements/003-santa-marker.md): the map shows one marker with an accessible name that starts with “Santa at”.
+2. In Session B's worktree, select **qa-test-engineer** and write that browser test before implementing. Confirm it fails because the marker is missing. Don't hard-code the sample stop in this test so it still works after integration.
 3. Switch to the default agent in Session B: "Implement `003` without changing the acceptance test." Re-run the test and check the diff. Hand off only when the tests pass.
 4. Repeat the check on the integrated tracker before accepting.
 

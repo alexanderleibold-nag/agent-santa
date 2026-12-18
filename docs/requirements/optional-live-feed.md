@@ -31,11 +31,11 @@ Use only these fields, as observed on 2026-12-17 before the journey started:
 ## Starting state
 
 - `001`–`003` are accepted and integrated (or start from `checkpoint/part-6-tracking`).
-- Shared contract: `SantaPosition` in `src/contracts/position.ts`. Map the live `current` stop to it: `routeIndex` → `stopId`, `city` → `name`, `location.lat`/`lng` → `lat`/`lon`, `arrival` → `at`.
-- The default mode is the 001 route. Browser tests must not reach n8n; serve a recorded response instead, as `e2e/google-route.ts` does for Google.
+- Shared decisions: map the live `current` stop to the team's position representation in `FEATURES.md`: `routeIndex` as the stop, `city` as the name, `location.lat`/`lng` as coordinates and `arrival` as the arrival time.
+- The default mode is the 001 route. Browser tests must not reach n8n; serve a recorded response instead, as the tests already do for Google's route.
 
-**You may change:** `src/features/live-feed/**` (new), `src/App.tsx` (to add the mode switch and status), tests, and any files your role card adds.
-**Don't change:** `src/data/**`, `src/contracts/**`, `src/map/**`, and accepted behavior.
+**You may change:** new files for the live feed, the page (to add the mode switch and status), tests, and any files your role card adds.
+**Don't change:** the route loading, the shared position representation, the map and accepted behavior.
 
 ## Acceptance criteria
 
@@ -43,7 +43,7 @@ Use only these fields, as observed on 2026-12-17 before the journey started:
 2. The visitor can switch on live mode, for example with a button or `?source=live`. The app then reads `/api/info` and shows Santa's live position and the current stop's name, the next stop, and progress (`journey.progress` or `route.stop` of `route.totalStops`).
 3. Live mode shows the feed's `status` as text. Before the journey (`scheduled`) the position doesn't move; say so rather than treating it as an error.
 4. If the request fails, times out, returns a non-200 response or invalid JSON, or the status is unknown, the app shows **Live feed unavailable — showing the route demo** and keeps working in the default mode.
-5. Tests use a recorded sample response and a stubbed `fetch`. `npm test` and `npm run test:e2e` make no network calls.
+5. Tests use a recorded sample response instead of the network. No test makes a network call.
 
 ## Check
 
