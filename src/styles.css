@@ -149,19 +149,37 @@ button:disabled {
   fill: var(--red);
 }
 
-.marker-santa circle {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.2;
-  pointer-events: none;
-  filter: drop-shadow(0 0 2px var(--red));
+.marker-santa {
+  transition: transform 1.2s ease-in-out;
 }
-.marker-santa .pulse {
-  stroke: var(--red);
-  stroke-width: 0.8;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse 1.8s ease-out infinite;
+.marker-santa .sled {
+  pointer-events: none;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9));
+  animation: glide 0.9s ease-in-out infinite;
+}
+.marker-santa .sled-runner {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.marker-santa .sled-body {
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 0.4;
+}
+.marker-santa .sled-sack {
+  fill: #8a5a2b;
+  stroke: #fff;
+  stroke-width: 0.3;
+}
+.marker-santa .sled-head {
+  fill: #ffd9b3;
+}
+.marker-santa .sled-hat {
+  fill: var(--red);
+  stroke: #fff;
+  stroke-width: 0.3;
 }
 .marker-santa text {
   fill: #fff;
@@ -171,20 +189,20 @@ button:disabled {
   stroke: #0a1626;
   stroke-width: 1px;
 }
-@keyframes pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
+@keyframes glide {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
   }
-  to {
-    transform: scale(2.2);
-    opacity: 0;
+  50% {
+    transform: translateY(-1px) rotate(3deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .marker-santa .pulse {
+  .marker-santa,
+  .marker-santa .sled {
+    transition: none;
     animation: none;
-    opacity: 0;
   }
 }
 
@@ -194,6 +212,13 @@ button:disabled {
   stroke-dasharray: 2 1.4;
   stroke-linecap: round;
   opacity: 0.9;
+}
+.orbit line {
+  stroke: var(--violet);
+  stroke-width: 0.6;
+  stroke-dasharray: 0.8 1.6;
+  stroke-linecap: round;
+  opacity: 0.95;
 }
 
 .marker-iss {
@@ -244,8 +269,8 @@ button:disabled {
   background: var(--red);
 }
 .legend .l-santa {
-  background: transparent;
-  border-color: var(--red);
+  background: var(--red);
+  border-radius: 3px;
 }
 .legend .l-iss {
   background: var(--violet);

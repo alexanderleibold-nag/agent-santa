@@ -65,21 +65,49 @@ interface WorldMapProps {
   /** Santa's current position; at most one marker is drawn. */
   santa?: Stop;
   iss?: MapMarker;
+  /** Positions the ISS has already visited, drawn as its orbit. */
+  issPath?: LatLng[];
 }
 
-export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
-  const last = stops.length - 1;
-  const santaPoint = santa && project(santa);
-  const issPoint = iss && project(iss);
-  const reached = santa ? stops.filter((s) => s.arrival <= santa.arrival) : [];
-  const trail = reached.slice(1).map((s, i) => {
-    const a = project(reached[i]);
-    const b = project(s);
+function segmentsOf(points: LatLng[]) {
+  return points.slice(1).map((p, i) => {
+    const a = project(points[i]);
+    const b = project(p);
     // take the short way round the date line
     if (b.x - a.x > 180) b.x -= 360;
     else if (b.x - a.x < -180) b.x += 360;
     return { a, b };
   });
+}
+
+function Trail({ segments, className }: { segments: ReturnType<typeof segmentsOf>; className: string }) {
+  return (
+    <>
+      {segments.map((seg, i) => (
+        <g key={i} className={className}>
+          {[-360, 0, 360].map((o) => (
+            <line
+              key={o}
+              x1={seg.a.x + o}
+              y1={seg.a.y}
+              x2={seg.b.x + o}
+              y2={seg.b.y}
+              data-testid={`${className}-segment`}
+            />
+          ))}
+        </g>
+      ))}
+    </>
+  );
+}
+
+export function WorldMap({ stops = [], santa, iss, issPath = [] }: WorldMapProps) {
+  const last = stops.length - 1;
+  const santaPoint = santa && project(santa);
+  const issPoint = iss && project(iss);
+  const reached = santa ? stops.filter((s) => s.arrival <= santa.arrival) : [];
+  const trail = segmentsOf(reached);
+  const orbit = segmentsOf(issPath);
   return (
     <svg
       className="world-map"
@@ -90,20 +118,8 @@ export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
     >
       <rect className="map-ocean" width="360" height="180" />
       <path className="map-land" d={LAND_PATH} />
-      {trail.map((seg, i) => (
-        <g key={`trail-${i}`} className="trail">
-          {[-360, 0, 360].map((o) => (
-            <line
-              key={o}
-              x1={seg.a.x + o}
-              y1={seg.a.y}
-              x2={seg.b.x + o}
-              y2={seg.b.y}
-              data-testid="trail-segment"
-            />
-          ))}
-        </g>
-      ))}
+      <Trail segments={orbit} className="orbit" />
+      <Trail segments={trail} className="trail" />
       {stops.map((stop, i) => {
         const { x, y } = project(stop);
         const kind = i === 0 ? 'start' : i === last ? 'end' : 'stop';
@@ -131,12 +147,21 @@ export function WorldMap({ stops = [], santa, iss }: WorldMapProps) {
         </g>
       )}
       {santaPoint && santa && (
-        <g role="img" aria-label={`Santa at ${santa.name}`} className="marker-santa">
-          <circle className="pulse" cx={santaPoint.x} cy={santaPoint.y} r="4.2" />
-          <circle cx={santaPoint.x} cy={santaPoint.y} r="4.2" />
+        <g
+          role="img"
+          aria-label={`Santa at ${santa.name}`}
+          className="marker-santa"
+          style={{ transform: `translate(${santaPoint.x}px, ${santaPoint.y}px)` }}
+        >
+          <g className="sled">
+            <path className="sled-runner" d="M-6,3.6 H4.2 Q6.4,3.6 6.4,1.4" />
+            <path className="sled-body" d="M-5,-1.6 H4.6 Q5,2 2.6,2.6 H-3.4 Q-5.2,2.6 -5,-1.6 Z" />
+            <circle className="sled-sack" cx="-1.8" cy="-3" r="2.2" />
+            <circle className="sled-head" cx="1.8" cy="-2.6" r="1.3" />
+            <path className="sled-hat" d="M0.6,-3.4 L2.2,-5.4 L3.2,-3.4 Z" />
+          </g>
           <text
-            x={santaPoint.x}
-            y={santaPoint.y - 6.5}
+            y="-9"
             textAnchor={santaPoint.x > 300 ? 'end' : santaPoint.x < 60 ? 'start' : 'middle'}
           >
             {santa.name}

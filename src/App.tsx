@@ -30,6 +30,7 @@ function Tracker({ stops }: { stops: Stop[] }) {
           stops={stops}
           santa={santa}
           iss={{ lat: iss.lat, lng: iss.lng, label: ISS_LABEL }}
+          issPath={track.filter((p) => p.time <= time)}
         />
         <Legend />
       </div>
@@ -46,8 +47,8 @@ function Legend() {
       <span><i className="l-start" /> Start</span>
       <span><i className="l-stop" /> Stop</span>
       <span><i className="l-end" /> End</span>
-      <span><i className="l-santa" /> Santa</span>
-      <span><i className="l-iss" /> ISS (fictional)</span>
+      <span><i className="l-santa" /> Santa's sled</span>
+      <span><i className="l-iss" /> ISS (fictional) and its orbit</span>
     </div>
   );
 }
