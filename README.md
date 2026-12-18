@@ -21,4 +21,9 @@ Agents may commit and open pull requests; a team member does the final review an
 | [`docs/`](docs/README.md) | Presenter | Guide, slides, requirement cards and workshop proposal |
 | [`solution/`](solution/README.md) | Presenter | The worked app; it runs on its own. Don't use it during the workshop. |
 
-Santa's route comes from [Google Santa Tracker's 2019 route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b), a static snapshot rather than live data, with an offline fallback. Its usage terms aren't published, so it is never stored here.
+## Reference links
+
+- **Copilot App:** [quickstart](https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/quickstart-copilot-app) and [app overview](https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/copilot-surfaces/github-copilot-app).
+- **Santa route for the core exercise:** [Google Santa Tracker's 2019 route file](https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b). This is a static snapshot, not live data; the app has an offline fallback. Usage terms aren't published, so the file is fetched at runtime and never stored here.
+- **Optional live Santa feed:** [n8n Santa Tracker API](https://santa-tracker.n8n.io/) documents the public `GET /api/info` endpoint. It provides current/next stop and progress, not the full route, and reports a scheduled position before the journey. See the [presenter card](docs/requirements/optional-live-feed.md); this feed is not needed for the workshop.
+- **Optional ISS data exercise:** [Where the ISS at? API documentation](https://wheretheiss.at/w/developer). See the [presenter card](docs/requirements/004-iss-close-pass.md); the workshop's close-pass demo uses fictional data.

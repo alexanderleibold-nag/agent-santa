@@ -5,7 +5,7 @@
 - **A desktop app for directing agents:** start, steer, and review agent sessions.
 - **One workflow:** issues, sessions, changes, pull requests, and CI checks.
 - **Parallel work:** run sessions on this computer or in a GitHub-hosted cloud sandbox.
-- **Projects:** coordinate sessions toward one goal, across one or more repositories.
+- **Projects (public preview):** coordinate work toward one goal, across one or more repositories.
 - **Choice and repetition:** pick a model per session; save recurring tasks as automations.
 
 > Speaker notes:

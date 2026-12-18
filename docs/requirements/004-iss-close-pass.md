@@ -37,7 +37,7 @@ Run `npm test` and `/review`, then use `webapp-testing` to launch the app. Advan
 Optional stretch for a longer session, or a presenter demo. Never part of the tests.
 
 - [Where the ISS at?](https://wheretheiss.at/w/developer) has a free API with no key. `GET https://api.wheretheiss.at/v1/satellites/25544/positions?timestamps=<t1,…,t10>&units=kilometers` returns `latitude`, `longitude`, `altitude`, `velocity` and `timestamp` for up to 10 Unix timestamps (seconds) per request. The limit is about 1 request per second.
-- Sweeping all 420 route arrivals takes 42 requests (done once on 2026-12-17). The **nearest approach** at an arrival time was Hobart, 24 Dec 2019 13:17 UTC: ground distance 1,101.6 km, ISS altitude 437.6 km, straight-line distance about 1,219 km. No stop was within 1,000 km. Only arrival times were sampled; the ISS may pass closer between them.
+- Sweeping all 420 route arrivals takes 42 requests (done once on 2026-12-17). The **nearest approach** at an arrival time was Hobart, 24 Dec 2019 13:17 UTC: ground distance 1,101.6 km, ISS altitude 437.6 km, straight-line distance about 1,185 km. No stop was within 1,000 km. Only arrival times were sampled; the ISS may pass closer between them.
 - So a real-data version shows the nearest approach on the route, not an alert. Record it as a finding; don't change the demo threshold to make the real data trigger it.
 
 **Presenter demo checkpoint:** `checkpoint/part-6-iss-bonus`
