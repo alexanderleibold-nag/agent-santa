@@ -1,9 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { OFFLINE_ROUTE } from '../route/offline';
 import { PlaybackControls } from './PlaybackControls';
-import { nextArrival, positionAt } from './playback';
+import { nextArrival, positionAt, previousArrival } from './playback';
 
 const [s0, s1, s2, , , s5] = OFFLINE_ROUTE;
 
@@ -30,7 +30,16 @@ describe('nextArrival', () => {
   });
 });
 
+describe('previousArrival', () => {
+  it('finds the stop before the current one and ends with null at the start', () => {
+    expect(previousArrival(OFFLINE_ROUTE, s2.arrival)).toBe(s1.arrival);
+    expect(previousArrival(OFFLINE_ROUTE, s2.arrival + 1)).toBe(s2.arrival);
+    expect(previousArrival(OFFLINE_ROUTE, s0.arrival)).toBeNull();
+  });
+});
+
 describe('PlaybackControls', () => {
+  afterEach(cleanup);
   function Harness() {
     const [time, setTime] = useState(s0.arrival);
     return (
@@ -50,5 +59,20 @@ describe('PlaybackControls', () => {
     for (let i = 0; i < OFFLINE_ROUTE.length - 2; i++) fireEvent.click(button);
     expect(screen.getByTestId('stop')).toHaveTextContent(s5.name);
     expect(button).toBeDisabled();
+  });
+
+  it('steps back stop by stop and is disabled at the start', () => {
+    render(<Harness />);
+    const next = screen.getByRole('button', { name: 'Next stop' });
+    const previous = screen.getByRole('button', { name: 'Previous stop' });
+    expect(previous).toBeDisabled();
+    fireEvent.click(next);
+    fireEvent.click(next);
+    expect(screen.getByTestId('stop')).toHaveTextContent(s2.name);
+    fireEvent.click(previous);
+    expect(screen.getByTestId('stop')).toHaveTextContent(s1.name);
+    fireEvent.click(previous);
+    expect(screen.getByTestId('stop')).toHaveTextContent(s0.name);
+    expect(previous).toBeDisabled();
   });
 });
