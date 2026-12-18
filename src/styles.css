@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #0b1d33;
+  color: #f4f7fb;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+a {
+  color: #9fd0ff;
+}
+.world-map {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.map-ocean {
+  fill: #12385f;
+}
+.map-land {
+  fill: #2f6b4a;
+}
+.marker {
+  stroke: #fff;
+  stroke-width: 0.4;
+}
+.marker-stop {
+  fill: #ffd34d;
+}
+.marker-start {
+  fill: #3ddc84;
+}
+.marker-end {
+  fill: #ff5c5c;
+}
+.marker-santa circle {
+  fill: none;
+  stroke: #ff2d2d;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.marker-santa text {
+  fill: #fff;
+  font-size: 4px;
+  paint-order: stroke;
+  stroke: #000;
+  stroke-width: 0.8px;
+}
+.marker-iss rect {
+  fill: #b388ff;
+  stroke: #fff;
+  stroke-width: 0.4;
+}
+.playback {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+.alert {
+  background: #5c1a1a;
+  border: 1px solid #ff8a8a;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+.route-list {
+  list-style: none;
+  padding-left: 0;
+}
+.route-list li {
+  margin: 0.2rem 0;
+}
